@@ -403,7 +403,7 @@ Package Contents
 
 
 
-.. py:class:: BoolDType
+.. py:class:: BoolDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -431,7 +431,7 @@ Package Contents
    and :ref:`arrays.dtypes` for additional information.
 
 
-.. py:class:: BytesDType
+.. py:class:: BytesDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -661,7 +661,7 @@ Package Contents
 
 
 
-.. py:class:: DateTime64DType
+.. py:class:: DateTime64DType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -959,7 +959,7 @@ Package Contents
 
 
 
-.. py:class:: False_
+.. py:class:: False_(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -1294,7 +1294,7 @@ Package Contents
 
 
 
-.. py:class:: ObjectDType
+.. py:class:: ObjectDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -2210,7 +2210,7 @@ Package Contents
 
 .. py:data:: SortingAlgorithm
 
-.. py:class:: StrDType
+.. py:class:: StrDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -4013,7 +4013,7 @@ Package Contents
 
 
 
-.. py:class:: TimeDelta64DType
+.. py:class:: TimeDelta64DType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -4225,7 +4225,7 @@ Package Contents
 
 
 
-.. py:class:: True_
+.. py:class:: True_(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -4371,7 +4371,7 @@ Package Contents
    and :ref:`arrays.dtypes` for additional information.
 
 
-.. py:class:: VoidDType
+.. py:class:: VoidDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -5392,7 +5392,7 @@ Package Contents
    '11101'
 
 
-.. py:class:: bitType
+.. py:class:: bitType(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -5419,7 +5419,7 @@ Package Contents
 
 
 
-.. py:class:: bool
+.. py:class:: bool(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -5566,7 +5566,7 @@ Package Contents
    array([array([0 1 2 3 4]) array([0 1 2 3 4])])
 
 
-.. py:class:: byte
+.. py:class:: byte(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -6099,7 +6099,7 @@ Package Contents
    array([False  True  True  True  True])
 
 
-.. py:class:: cdouble
+.. py:class:: cdouble(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -6208,7 +6208,7 @@ Package Contents
    :raises ValueError: Raised if both lo and hi are None
 
 
-.. py:class:: clongdouble
+.. py:class:: clongdouble(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -6282,7 +6282,7 @@ Package Contents
    array([0 1 0 1])
 
 
-.. py:class:: complex128
+.. py:class:: complex128(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -6295,7 +6295,7 @@ Package Contents
    :Alias on this platform (Linux x86_64): `numpy.complex128`: Complex number type composed of 2 64-bit-precision floating-point numbers.
 
 
-.. py:class:: complex64
+.. py:class:: complex64(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -6503,7 +6503,7 @@ Package Contents
    ``cov = ((x - x.mean()) * (y - y.mean())).sum() / (x.size - 1)``.
 
 
-.. py:class:: csingle
+.. py:class:: csingle(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -6644,7 +6644,7 @@ Package Contents
    <https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases>`__.
 
 
-.. py:class:: datetime64
+.. py:class:: datetime64(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -6869,7 +6869,7 @@ Package Contents
    :raises ValueError: Raised if either pdda1 or pda2 is not an allowed type, or if shapes are incompatible.
 
 
-.. py:class:: double
+.. py:class:: double(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -7430,7 +7430,7 @@ Package Contents
 
 
 
-.. py:class:: flexible
+.. py:class:: flexible(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -7468,7 +7468,7 @@ Package Contents
    .. note:: This differs from numpy as it actually reverses the data, rather than presenting a view.
 
 
-.. py:class:: float16
+.. py:class:: float16(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -7515,7 +7515,7 @@ Package Contents
 
 
 
-.. py:class:: float32
+.. py:class:: float32(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -7562,7 +7562,7 @@ Package Contents
 
 
 
-.. py:class:: float64
+.. py:class:: float64(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -7652,7 +7652,7 @@ Package Contents
    .. py:method:: copy_with(params)
 
 
-.. py:class:: floating
+.. py:class:: floating(value)
 
    Bases: :py:obj:`numpy.inexact`
 
@@ -7971,7 +7971,7 @@ Package Contents
    :rtype: callable or None
 
 
-.. py:class:: half
+.. py:class:: half(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -8497,7 +8497,7 @@ Package Contents
    :raises RuntimeError: Raised if the dtype of either array is not supported
 
 
-.. py:class:: inexact
+.. py:class:: inexact(value)
 
    Bases: :py:obj:`numpy.number`
 
@@ -8510,7 +8510,7 @@ Package Contents
 .. py:data:: inf
    :type:  float
 
-.. py:class:: int16
+.. py:class:: int16(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -8538,7 +8538,7 @@ Package Contents
 
 
 
-.. py:class:: int32
+.. py:class:: int32(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -8566,7 +8566,7 @@ Package Contents
 
 
 
-.. py:class:: int64
+.. py:class:: int64(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -8595,7 +8595,7 @@ Package Contents
 
 
 
-.. py:class:: int8
+.. py:class:: int8(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -8697,7 +8697,7 @@ Package Contents
    .. py:method:: copy_with(params)
 
 
-.. py:class:: intc
+.. py:class:: intc(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -8792,7 +8792,7 @@ Package Contents
    :rtype: pdarray
 
 
-.. py:class:: intp
+.. py:class:: intp(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -9467,7 +9467,7 @@ Package Contents
        array([16.00000000000000000 64.00000000000000000])])
 
 
-.. py:class:: longdouble
+.. py:class:: longdouble(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -9514,7 +9514,7 @@ Package Contents
 
 
 
-.. py:class:: longlong
+.. py:class:: longlong(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -9782,6 +9782,8 @@ Package Contents
 
 .. py:data:: newaxis
    :type:  None
+   :value: None
+
 
 .. py:function:: nextafter(x1: Union[arkouda.numpy.pdarrayclass.pdarray, arkouda.numpy.dtypes.numeric_scalars, arkouda.numpy.dtypes.bigint], x2: Union[arkouda.numpy.pdarrayclass.pdarray, arkouda.numpy.dtypes.numeric_scalars, arkouda.numpy.dtypes.bigint]) -> Union[arkouda.numpy.pdarrayclass.pdarray, float]
 
@@ -9811,7 +9813,7 @@ Package Contents
    array([True True])
 
 
-.. py:class:: number
+.. py:class:: number(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -12380,7 +12382,7 @@ Package Contents
      to surface the base buffer name(s) and view descriptors, and compare bases.
 
 
-.. py:class:: short
+.. py:class:: short(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -12426,7 +12428,7 @@ Package Contents
    array([-1 -1 0 1 1])
 
 
-.. py:class:: signedinteger
+.. py:class:: signedinteger(value)
 
    Bases: :py:obj:`numpy.integer`
 
@@ -12459,7 +12461,7 @@ Package Contents
    array([-0.99749498... -0.68163876... 0.00000000... 0.68163876...])
 
 
-.. py:class:: single
+.. py:class:: single(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -13229,7 +13231,7 @@ Package Contents
    array([array([1 2 3 4]) array([1 2 3 4]) array([1 2 3 4]) array([1 2 3 4])])
 
 
-.. py:class:: timedelta64
+.. py:class:: timedelta64(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -13463,7 +13465,7 @@ Package Contents
    q  :  long long integer
 
 
-.. py:class:: ubyte
+.. py:class:: ubyte(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13489,7 +13491,7 @@ Package Contents
 
 
 
-.. py:class:: uint
+.. py:class:: uint(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13516,7 +13518,7 @@ Package Contents
 
 
 
-.. py:class:: uint16
+.. py:class:: uint16(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13542,7 +13544,7 @@ Package Contents
 
 
 
-.. py:class:: uint32
+.. py:class:: uint32(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13568,7 +13570,7 @@ Package Contents
 
 
 
-.. py:class:: uint64
+.. py:class:: uint64(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13595,7 +13597,7 @@ Package Contents
 
 
 
-.. py:class:: uint8
+.. py:class:: uint8(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13621,7 +13623,7 @@ Package Contents
 
 
 
-.. py:class:: uintc
+.. py:class:: uintc(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13647,7 +13649,7 @@ Package Contents
 
 
 
-.. py:class:: uintp
+.. py:class:: uintp(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13674,7 +13676,7 @@ Package Contents
 
 
 
-.. py:class:: ulonglong
+.. py:class:: ulonglong(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13829,7 +13831,7 @@ Package Contents
    The objects are now unregistered.
 
 
-.. py:class:: unsignedinteger
+.. py:class:: unsignedinteger(value)
 
    Bases: :py:obj:`numpy.integer`
 
@@ -13857,7 +13859,7 @@ Package Contents
    [array([1 2 3])]
 
 
-.. py:class:: ushort
+.. py:class:: ushort(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -13951,7 +13953,7 @@ Package Contents
    of matching shape.
 
 
-.. py:class:: void
+.. py:class:: void(value)
 
    Bases: :py:obj:`numpy.flexible`
 

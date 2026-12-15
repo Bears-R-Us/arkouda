@@ -234,7 +234,7 @@ Module Contents
 
 
 
-.. py:class:: BoolDType
+.. py:class:: BoolDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -262,7 +262,7 @@ Module Contents
    and :ref:`arrays.dtypes` for additional information.
 
 
-.. py:class:: BytesDType
+.. py:class:: BytesDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -527,7 +527,7 @@ Module Contents
 
 
 
-.. py:class:: DateTime64DType
+.. py:class:: DateTime64DType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -910,7 +910,7 @@ Module Contents
 
 
 
-.. py:class:: ObjectDType
+.. py:class:: ObjectDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -1089,7 +1089,7 @@ Module Contents
    and :ref:`arrays.dtypes` for additional information.
 
 
-.. py:class:: StrDType
+.. py:class:: StrDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -1103,7 +1103,7 @@ Module Contents
    and :ref:`arrays.dtypes` for additional information.
 
 
-.. py:class:: TimeDelta64DType
+.. py:class:: TimeDelta64DType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -1359,7 +1359,7 @@ Module Contents
 
 
 
-.. py:class:: VoidDType
+.. py:class:: VoidDType(obj, align=False, copy=False)
 
    Bases: :py:obj:`numpy.dtype`
 
@@ -1681,7 +1681,7 @@ Module Contents
    .. py:method:: item()
 
 
-.. py:class:: bitType
+.. py:class:: bitType(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1708,7 +1708,7 @@ Module Contents
 
 
 
-.. py:class:: bool
+.. py:class:: bool(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -1725,7 +1725,7 @@ Module Contents
    :Character code: ``'?'``
 
 
-.. py:class:: bool_
+.. py:class:: bool_(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -1831,7 +1831,7 @@ Module Contents
 
 
 
-.. py:class:: complex128
+.. py:class:: complex128(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -1844,7 +1844,7 @@ Module Contents
    :Alias on this platform (Linux x86_64): `numpy.complex128`: Complex number type composed of 2 64-bit-precision floating-point numbers.
 
 
-.. py:class:: complex64
+.. py:class:: complex64(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -1923,7 +1923,7 @@ Module Contents
    :raises TypeError: Raised if Arkouda does not have a type that corresponds to `type_name`
 
 
-.. py:class:: float16
+.. py:class:: float16(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -1970,7 +1970,7 @@ Module Contents
 
 
 
-.. py:class:: float32
+.. py:class:: float32(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -2017,7 +2017,7 @@ Module Contents
 
 
 
-.. py:class:: float64
+.. py:class:: float64(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -2142,7 +2142,7 @@ Module Contents
    'little'
 
 
-.. py:class:: int16
+.. py:class:: int16(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -2170,7 +2170,7 @@ Module Contents
 
 
 
-.. py:class:: int32
+.. py:class:: int32(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -2198,7 +2198,7 @@ Module Contents
 
 
 
-.. py:class:: int64
+.. py:class:: int64(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -2227,7 +2227,7 @@ Module Contents
 
 
 
-.. py:class:: int8
+.. py:class:: int8(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -2979,7 +2979,7 @@ Module Contents
    .. py:method:: copy_with(params)
 
 
-.. py:class:: uint16
+.. py:class:: uint16(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -3005,7 +3005,7 @@ Module Contents
 
 
 
-.. py:class:: uint32
+.. py:class:: uint32(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -3031,7 +3031,7 @@ Module Contents
 
 
 
-.. py:class:: uint64
+.. py:class:: uint64(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -3058,7 +3058,7 @@ Module Contents
 
 
 
-.. py:class:: uint8
+.. py:class:: uint8(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 

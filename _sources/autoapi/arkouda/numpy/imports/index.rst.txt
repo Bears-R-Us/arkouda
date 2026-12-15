@@ -76,7 +76,7 @@ Functions
 Module Contents
 ---------------
 
-.. py:class:: False_
+.. py:class:: False_(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -120,7 +120,7 @@ Module Contents
 
 
 
-.. py:class:: True_
+.. py:class:: True_(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -239,7 +239,7 @@ Module Contents
    '11101'
 
 
-.. py:class:: byte
+.. py:class:: byte(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -660,7 +660,7 @@ Module Contents
 
 
 
-.. py:class:: cdouble
+.. py:class:: cdouble(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -673,7 +673,7 @@ Module Contents
    :Alias on this platform (Linux x86_64): `numpy.complex128`: Complex number type composed of 2 64-bit-precision floating-point numbers.
 
 
-.. py:class:: clongdouble
+.. py:class:: clongdouble(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -684,7 +684,7 @@ Module Contents
    :Alias on this platform (Linux x86_64): `numpy.complex256`: Complex number type composed of 2 128-bit extended-precision floating-point numbers.
 
 
-.. py:class:: csingle
+.. py:class:: csingle(value)
 
    Bases: :py:obj:`numpy.complexfloating`
 
@@ -696,7 +696,7 @@ Module Contents
    :Alias on this platform (Linux x86_64): `numpy.complex64`: Complex number type composed of 2 32-bit-precision floating-point numbers.
 
 
-.. py:class:: datetime64
+.. py:class:: datetime64(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -723,7 +723,7 @@ Module Contents
    :Character code: ``'M'``
 
 
-.. py:class:: double
+.. py:class:: double(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -1012,7 +1012,7 @@ Module Contents
 
 
 
-.. py:class:: flexible
+.. py:class:: flexible(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -1022,7 +1022,7 @@ Module Contents
    instantiation.
 
 
-.. py:class:: floating
+.. py:class:: floating(value)
 
    Bases: :py:obj:`numpy.inexact`
 
@@ -1162,7 +1162,7 @@ Module Contents
    '1.23e+0024'
 
 
-.. py:class:: half
+.. py:class:: half(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -1282,7 +1282,7 @@ Module Contents
       Minimum value of given dtype.
 
 
-.. py:class:: inexact
+.. py:class:: inexact(value)
 
    Bases: :py:obj:`numpy.number`
 
@@ -1295,7 +1295,7 @@ Module Contents
 .. py:data:: inf
    :type:  float
 
-.. py:class:: intc
+.. py:class:: intc(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -1323,7 +1323,7 @@ Module Contents
 
 
 
-.. py:class:: integer
+.. py:class:: integer(value)
 
    Bases: :py:obj:`numpy.number`
 
@@ -1361,7 +1361,7 @@ Module Contents
 
 
 
-.. py:class:: intp
+.. py:class:: intp(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -1525,7 +1525,7 @@ Module Contents
    True
 
 
-.. py:class:: longdouble
+.. py:class:: longdouble(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -1572,7 +1572,7 @@ Module Contents
 
 
 
-.. py:class:: longlong
+.. py:class:: longlong(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -1603,8 +1603,10 @@ Module Contents
 
 .. py:data:: newaxis
    :type:  None
+   :value: None
 
-.. py:class:: number
+
+.. py:class:: number(value)
 
    Bases: :py:obj:`numpy.generic`
 
@@ -1705,7 +1707,7 @@ Module Contents
 
 
 
-.. py:class:: short
+.. py:class:: short(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -1733,7 +1735,7 @@ Module Contents
 
 
 
-.. py:class:: signedinteger
+.. py:class:: signedinteger(value)
 
    Bases: :py:obj:`numpy.integer`
 
@@ -1741,7 +1743,7 @@ Module Contents
    Abstract base class of all signed integer scalar types.
 
 
-.. py:class:: single
+.. py:class:: single(value)
 
    Bases: :py:obj:`numpy.floating`
 
@@ -1788,7 +1790,7 @@ Module Contents
 
 
 
-.. py:class:: timedelta64
+.. py:class:: timedelta64(value)
 
    Bases: :py:obj:`numpy.signedinteger`
 
@@ -1847,7 +1849,7 @@ Module Contents
    q  :  long long integer
 
 
-.. py:class:: ubyte
+.. py:class:: ubyte(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1873,7 +1875,7 @@ Module Contents
 
 
 
-.. py:class:: uint
+.. py:class:: uint(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1900,7 +1902,7 @@ Module Contents
 
 
 
-.. py:class:: uintc
+.. py:class:: uintc(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1926,7 +1928,7 @@ Module Contents
 
 
 
-.. py:class:: uintp
+.. py:class:: uintp(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1953,7 +1955,7 @@ Module Contents
 
 
 
-.. py:class:: ulonglong
+.. py:class:: ulonglong(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -1977,7 +1979,7 @@ Module Contents
 
 
 
-.. py:class:: unsignedinteger
+.. py:class:: unsignedinteger(value)
 
    Bases: :py:obj:`numpy.integer`
 
@@ -1985,7 +1987,7 @@ Module Contents
    Abstract base class of all unsigned integer scalar types.
 
 
-.. py:class:: ushort
+.. py:class:: ushort(value)
 
    Bases: :py:obj:`numpy.unsignedinteger`
 
@@ -2011,7 +2013,7 @@ Module Contents
 
 
 
-.. py:class:: void
+.. py:class:: void(value)
 
    Bases: :py:obj:`numpy.flexible`
 

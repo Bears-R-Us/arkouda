@@ -33,6 +33,14 @@ Module Contents
    Bases: :py:obj:`NamedTuple`
 
 
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+
    .. py:attribute:: counts
       :type:  arkouda.array_api.array_object.Array
 
@@ -54,6 +62,14 @@ Module Contents
    Bases: :py:obj:`NamedTuple`
 
 
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+
    .. py:attribute:: counts
       :type:  arkouda.array_api.array_object.Array
 
@@ -65,6 +81,14 @@ Module Contents
 .. py:class:: UniqueInverseResult
 
    Bases: :py:obj:`NamedTuple`
+
+
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
 
 
    .. py:attribute:: inverse_indices
