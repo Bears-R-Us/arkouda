@@ -144,9 +144,10 @@ class ShellHistoryRetriever(HistoryRetriever):
 
         if command_filter:
             return [
-                readline.get_history_item(i + 1)
+                item
                 for i in range(length_of_history)
-                if self._filter_arkouda_command(readline.get_history_item(i + 1), command_filter)
+                if (item := readline.get_history_item(i + 1)) is not None
+                and self._filter_arkouda_command(item, command_filter) is not None
             ][-num_to_return:]
         else:
             return [str(readline.get_history_item(i + 1)) for i in range(length_of_history)][

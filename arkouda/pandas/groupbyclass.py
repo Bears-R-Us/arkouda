@@ -1415,11 +1415,12 @@ class GroupBy:
         from arkouda.numpy.pdarraycreation import arange
 
         unique_key_idx = self.broadcast(arange(self.ngroups), permute=True)
+        togroup: List[groupable_element_type]
         if hasattr(values, "_get_grouping_keys"):
             # All single-array groupable types must have a _get_grouping_keys method
             if isinstance(values, pdarray) and values.dtype == akfloat64:
                 raise TypeError("grouping/uniquing unsupported for float64 arrays")
-            togroup = [unique_key_idx, values]
+            togroup = [unique_key_idx, cast(groupable_element_type, values)]
         else:
             # Treat as a sequence of groupable arrays
             for v in values:
@@ -1429,7 +1430,8 @@ class GroupBy:
                     bigint,
                 ]:
                     raise TypeError("grouping/uniquing unsupported for this dtype")
-            togroup = [unique_key_idx] + list(values)
+            togroup = [unique_key_idx]
+            togroup.extend(cast(Sequence[groupable_element_type], values))
         return togroup
 
     def nunique(self, values: groupable) -> Tuple[groupable, pdarray]:

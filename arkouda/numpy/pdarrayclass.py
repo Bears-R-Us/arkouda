@@ -2880,9 +2880,15 @@ class pdarray:
             # convert uint pdarrays into object ndarrays and recombine
             if self.ndim > 1:
                 arrs = [n.to_ndarray().astype("O") for n in self.bigint_to_uint_arrays()]
-                return builtins.sum(n << (64 * (len(arrs) - i - 1)) for i, n in enumerate(arrs))
+                return cast(
+                    np.ndarray,
+                    builtins.sum(n << (64 * (len(arrs) - i - 1)) for i, n in enumerate(arrs)),
+                )
             arrs = [n.to_ndarray().astype("O") for n in self.bigint_to_uint_arrays()]
-            return builtins.sum(n << (64 * (len(arrs) - i - 1)) for i, n in enumerate(arrs))
+            return cast(
+                np.ndarray,
+                builtins.sum(n << (64 * (len(arrs) - i - 1)) for i, n in enumerate(arrs)),
+            )
 
         # Total number of bytes in the array data
         arraybytes = self.size * self.dtype.itemsize
