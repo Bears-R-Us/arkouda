@@ -1842,11 +1842,12 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">arkouda.numpy.pdarraycreation</span><span class="w"> </span><span class="kn">import</span> <span class="n">arange</span>
 
         <span class="n">unique_key_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">broadcast</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span> <span class="n">permute</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">togroup</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">groupable_element_type</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"_get_grouping_keys"</span><span class="p">):</span>
             <span class="c1"># All single-array groupable types must have a _get_grouping_keys method</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">pdarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">values</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">akfloat64</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"grouping/uniquing unsupported for float64 arrays"</span><span class="p">)</span>
-            <span class="n">togroup</span> <span class="o">=</span> <span class="p">[</span><span class="n">unique_key_idx</span><span class="p">,</span> <span class="n">values</span><span class="p">]</span>
+            <span class="n">togroup</span> <span class="o">=</span> <span class="p">[</span><span class="n">unique_key_idx</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="n">groupable_element_type</span><span class="p">,</span> <span class="n">values</span><span class="p">)]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Treat as a sequence of groupable arrays</span>
             <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
@@ -1856,7 +1857,8 @@
                     <span class="n">bigint</span><span class="p">,</span>
                 <span class="p">]:</span>
                     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"grouping/uniquing unsupported for this dtype"</span><span class="p">)</span>
-            <span class="n">togroup</span> <span class="o">=</span> <span class="p">[</span><span class="n">unique_key_idx</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">togroup</span> <span class="o">=</span> <span class="p">[</span><span class="n">unique_key_idx</span><span class="p">]</span>
+            <span class="n">togroup</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="n">Sequence</span><span class="p">[</span><span class="n">groupable_element_type</span><span class="p">],</span> <span class="n">values</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">togroup</span>
 
 <div class="viewcode-block" id="GroupBy.nunique">
