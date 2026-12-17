@@ -233,7 +233,6 @@ Functions
    arkouda.align
    arkouda.allclose
    arkouda.append
-   arkouda.apply
    arkouda.arange
    arkouda.arccos
    arkouda.arccosh
@@ -290,7 +289,6 @@ Functions
    arkouda.coargsort
    arkouda.compute_join_size
    arkouda.concatenate
-   arkouda.connect
    arkouda.copy
    arkouda.corr
    arkouda.cos
@@ -306,7 +304,6 @@ Functions
    arkouda.delete
    arkouda.diff
    arkouda.disable_verbose
-   arkouda.disconnect
    arkouda.divmod
    arkouda.dot
    arkouda.dtype
@@ -327,19 +324,12 @@ Functions
    arkouda.full
    arkouda.full_like
    arkouda.gen_ranges
-   arkouda.generate_history
    arkouda.get_byteorder
    arkouda.get_columns
-   arkouda.get_config
    arkouda.get_datasets
    arkouda.get_filetype
-   arkouda.get_max_array_rank
-   arkouda.get_mem_avail
-   arkouda.get_mem_status
-   arkouda.get_mem_used
    arkouda.get_null_indices
    arkouda.get_server_byteorder
-   arkouda.get_server_commands
    arkouda.geterr
    arkouda.geterrcall
    arkouda.hash
@@ -410,7 +400,6 @@ Functions
    arkouda.power
    arkouda.power_divergence
    arkouda.pretty_print_information
-   arkouda.print_server_commands
    arkouda.promote_to_common_dtype
    arkouda.putmask
    arkouda.quantile
@@ -435,7 +424,6 @@ Functions
    arkouda.rotl
    arkouda.rotr
    arkouda.round
-   arkouda.ruok
    arkouda.save_checkpoint
    arkouda.scalar_array
    arkouda.search_intervals
@@ -446,7 +434,6 @@ Functions
    arkouda.setxor1d
    arkouda.shape
    arkouda.shares_memory
-   arkouda.shutdown
    arkouda.sign
    arkouda.sin
    arkouda.sinh
@@ -13271,56 +13258,6 @@ Package Contents
    array([array([4 5 6]) array([7 8 9]) array([4 5 6]) array([7 8 9])])
 
 
-.. py:function:: apply(arr: arkouda.numpy.pdarrayclass.pdarray, func: Union[Callable, str], result_dtype: Optional[Union[numpy.dtype, str]] = None) -> arkouda.numpy.pdarrayclass.pdarray
-
-   Apply a python function to a pdarray.
-
-   The function should take one argument and return a new value. The function
-   will then be called on each element in the pdarray.
-
-   .. warning::
-
-      This function is experimental and may not work as expected.
-
-      Known limitations:
-
-      - Any python modules used inside of the function must be installed on the server.
-
-   :param arr: The pdarray to which the function is applied.
-   :type arr: pdarray
-   :param func: The function to apply to the array. This can be a callable function or
-                a string, but either way it should take a single argument and return a
-                single value. If a string, it should be a lambda function that takes a
-                single argument, e.g. ``"lambda x,: x+1"``. Note the dangling comma after
-                the argument; this is required for string functions.
-   :type func: Union[Callable, str]
-   :param result_dtype: The dtype of the resulting pdarray. If None, the dtype of the resulting
-                        pdarray will be the same as the input pdarray. If a string, it should be a
-                        valid NumPy dtype string, e.g. ``"float64"``. If a NumPy dtype, it should
-                        be a valid NumPy dtype object, e.g. ``np.float64``. This is not supported
-                        for functions passed as strings.
-   :type result_dtype: Optional[Union[np.dtype, str]]
-
-   :returns: The pdarray resulting from applying the function to the input array.
-   :rtype: pdarray
-
-   .. rubric:: Examples
-
-   >>> import arkouda as ak
-   >>> arr = ak.apply(ak.array([1, 2, 3]), lambda x: x + 1)
-   >>> arr
-   array([2 3 4])
-
-   >>> import arkouda as ak
-   >>> import math
-   >>> arr = ak.randint(0, 10, 4, seed=1)
-   >>> def times_pi(x):
-   ...     return x * math.pi
-   >>> arr = ak.apply(arr, times_pi, "float64")
-   >>> arr
-   array([21.991148575128552 28.274333882308138 15.707963267948966 3.1415926535897931])
-
-
 .. py:function:: arange(__arg1: arkouda.numpy.dtypes.int_scalars, *, dtype: Optional[Union[numpy.dtype, type, arkouda.numpy.dtypes.bigint]] = None, max_bits: Optional[int] = None) -> arkouda.numpy.pdarrayclass.pdarray
                  arange(__arg1: arkouda.numpy.dtypes.int_scalars, __arg2: arkouda.numpy.dtypes.int_scalars, *, dtype: Optional[Union[numpy.dtype, type, arkouda.numpy.dtypes.bigint]] = None, max_bits: Optional[int] = None) -> arkouda.numpy.pdarrayclass.pdarray
                  arange(__arg1: arkouda.numpy.dtypes.int_scalars, __arg2: arkouda.numpy.dtypes.int_scalars, __arg3: arkouda.numpy.dtypes.int_scalars, *, dtype: Optional[Union[numpy.dtype, type, arkouda.numpy.dtypes.bigint]] = None, max_bits: Optional[int] = None) -> arkouda.numpy.pdarrayclass.pdarray
@@ -15872,34 +15809,6 @@ Package Contents
    array(['one', 'two', 'three', 'four', 'five'])
 
 
-.. py:function:: connect(server: str = 'localhost', port: int = 5555, timeout: int = 0, access_token: Optional[str] = None, connect_url: Optional[str] = None, access_channel: Optional[Channel] = None) -> None
-
-   Connect to a running Arkouda server.
-
-   :param server: Hostname visible to the current machine.
-   :type server: str, default "localhost"
-   :param port: Server port.
-   :type port: int, default 5555
-   :param timeout: Timeout in seconds for send/receive. If positive, also activates
-                   heartbeat monitoring (ZMQ).
-   :type timeout: int, default 0
-   :param access_token: Access token for authenticated servers.
-   :type access_token: str, optional
-   :param connect_url: Complete URL in the form ``tcp://server:port?token=<token_value>``.
-   :type connect_url: str, optional
-   :param access_channel: A pre-constructed channel instance to use instead of the default.
-   :type access_channel: Channel, optional
-
-   :raises ConnectionError: If there is an error connecting to the server.
-   :raises ValueError: If `connect_url` cannot be parsed.
-   :raises RuntimeError: If a server-side error occurs during connect.
-
-   .. rubric:: Notes
-
-   On success, prints the connected address (as seen by the server). If called
-   with an existing connection, the socket will be re-initialized.
-
-
 .. py:function:: copy(a: Union[arkouda.numpy.strings.Strings, arkouda.numpy.pdarrayclass.pdarray]) -> Union[arkouda.numpy.strings.Strings, arkouda.numpy.pdarrayclass.pdarray]
 
    Return a deep copy of the given Arkouda object.
@@ -16364,13 +16273,6 @@ Package Contents
    :type logLevel: LogLevel
 
    :raises TypeError: Raised if logLevel is not a LogLevel enum
-
-
-.. py:function:: disconnect() -> None
-
-   Disconnect the client from the Arkouda server.
-
-   :raises ConnectionError: If there is an error during disconnect.
 
 
 .. py:function:: divmod(x: Union[arkouda.numpy.dtypes.numeric_scalars, pdarray], y: Union[arkouda.numpy.dtypes.numeric_scalars, pdarray], where: Union[arkouda.numpy.dtypes.bool_scalars, pdarray] = True) -> Tuple[pdarray, pdarray]
@@ -17651,42 +17553,6 @@ Package Contents
    :rtype: pdarray|int64, pdarray|int64, pdarray|int64
 
 
-.. py:function:: generate_history(num_commands: Optional[int] = None, command_filter: Optional[str] = None) -> List[str]
-
-   Generate a list of commands executed in the shell/notebook.
-
-   :param num_commands: Number of commands to retrieve from history.
-   :type num_commands: int, optional
-   :param command_filter: Filter string to select a subset of commands.
-   :type command_filter: str, optional
-
-   :returns: List of command strings.
-   :rtype: list[str]
-
-   .. rubric:: Examples
-
-   >>> import arkouda as ak
-   >>> ak.get_config()    # doctest: +SKIP
-   {'arkoudaVersion': 'v2025.01.13+165.g23ccdfd6c', 'chplVersion': '2.4.0',
-       ... 'pythonVersion': '3.13', 'ZMQVersion': '4.3.5', 'HDF5Version': '1.14.4',
-       ... 'serverHostname': 'pop-os', 'ServerPort': 5555, 'numLocales': 1,
-       ... 'numPUs': 8, 'maxTaskPar': 8, 'physicalMemory': 67258408960,
-       ... 'distributionType': 'domain(1,int(64),one)',
-       ... 'LocaleConfigs': [{'id': 0, 'name': 'pop-os', 'numPUs': 8,
-       ... 'maxTaskPar': 8, 'physicalMemory': 67258408960}], 'authenticate': False,
-       ... 'logLevel': 'INFO', 'logChannel': 'FILE', 'regexMaxCaptures': 20,
-       ... 'byteorder': 'little', 'autoShutdown': False, 'serverInfoNoSplash': False,
-       ... 'maxArrayDims': 1, 'ARROW_VERSION': '19.0.0'}
-   >>> ak.ones(10000, dtype=int)
-   array([1 1 1 ... 1 1 1])
-   >>> nums = ak.randint(0,500,10000, seed=1)
-   >>> ak.argsort(nums)
-   array([1984 2186 3574 ... 9298 9600 9651])
-   >>> ak.generate_history(num_commands=5, command_filter='ak.')    # doctest: +SKIP
-   ['ak.connect()', 'ak.get_config()', 'ak.ones(10000, dtype=int)', 'nums = ak.randint(0,500,10000)',
-   'ak.argsort(nums)']
-
-
 .. py:function:: get_byteorder(dt: np.dtype) -> str
 
    Get a concrete byteorder (turns '=' into '<' or '>') on the client.
@@ -17709,30 +17575,6 @@ Package Contents
 .. py:function:: get_columns(filenames: Union[str, List[str]], col_delim: str = ',', allow_errors: bool = False) -> List[str]
 
    Get a list of column names from CSV file(s).
-
-
-.. py:function:: get_config() -> Mapping[str, Union[str, int, float]]
-
-   Get runtime information about the server.
-
-   :returns: Mapping containing selected server configuration and environment settings.
-             Common keys include:
-
-             - ``serverHostname`` : str
-                 Hostname of the Arkouda server.
-             - ``serverPort`` : int
-                 Port number the server is listening on.
-             - ``numLocales`` : int
-                 Number of Chapel locales (nodes) in the server deployment.
-             - ``numPUs`` : int
-                 Number of processor units (hardware threads) per locale.
-             - ``maxTaskPar`` : int
-                 Maximum number of tasks per locale.
-             - ``physicalMemory`` : int
-                 Total physical memory on each locale (bytes).
-   :rtype: Mapping[str, Union[str, int, float]]
-
-   :raises RuntimeError: If the client is not connected to a server.
 
 
 .. py:function:: get_datasets(filenames: Union[str, List[str]], allow_errors: bool = False, column_delim: str = ',', read_nested: bool = True) -> List[str]
@@ -17787,70 +17629,6 @@ Package Contents
    .. seealso:: :py:obj:`read_parquet`, :py:obj:`read_hdf`
 
 
-.. py:function:: get_max_array_rank() -> int
-
-   Get the maximum pdarray rank the server was compiled to support.
-
-   :returns: Maximum pdarray rank.
-   :rtype: int
-
-
-.. py:function:: get_mem_avail(unit: str = 'b', as_percent: bool = False) -> int
-
-   Compute the amount of memory available to be used.
-
-   :param unit: Unit of the return value (default 'b').
-   :type unit: {'b','kb','mb','gb','tb','pb'}
-   :param as_percent: If True, return the percentage of memory that is available.
-   :type as_percent: bool, default False
-
-   :returns: Amount of memory available (scaled per `unit`) or percentage if `as_percent`.
-   :rtype: int
-
-   :raises RuntimeError: Raised if there is a server-side error in getting memory used.
-   :raises ValueError: Raised if the returned value is not an int-formatted string.
-
-
-.. py:function:: get_mem_status() -> List[Mapping[str, Union[str, int, float]]]
-
-   Retrieve the memory status for each locale.
-
-   :returns: Each mapping contains:
-
-             - ``total_mem`` : int
-                 Total physical memory on the locale host (bytes).
-             - ``avail_mem`` : int
-                 Current available memory on the locale host (bytes).
-             - ``arkouda_mem_alloc`` : int
-                 Memory allocated to the Arkouda Chapel process on the locale host (bytes).
-             - ``pct_avail_mem`` : float
-                 Percentage of physical memory currently available on the locale host.
-             - ``locale_id`` : int
-                 Locale identifier (between 0 and numLocales - 1).
-             - ``locale_hostname`` : str
-                 Hostname of the locale.
-   :rtype: list of mapping
-
-   :raises RuntimeError: If there is a server-side error in retrieving memory status.
-   :raises ValueError: If the returned data is not valid JSON.
-
-
-.. py:function:: get_mem_used(unit: str = 'b', as_percent: bool = False) -> int
-
-   Compute the amount of memory used by objects in the server's symbol table.
-
-   :param unit: Unit of the return value (default 'b').
-   :type unit: {'b','kb','mb','gb','tb','pb'}
-   :param as_percent: If True, return the percentage of available memory that is used.
-   :type as_percent: bool, default False
-
-   :returns: Amount of memory used (scaled per `unit`) or percentage if `as_percent`.
-   :rtype: int
-
-   :raises RuntimeError: Raised if there is a server-side error in getting memory used.
-   :raises ValueError: Raised if the returned value is not an int-formatted string.
-
-
 .. py:function:: get_null_indices(filenames: Union[str, List[str]], datasets: Optional[Union[str, List[str]]] = None) -> Union[arkouda.numpy.pdarrayclass.pdarray, Mapping[str, arkouda.numpy.pdarrayclass.pdarray]]
 
    Get null indices of a string column in a Parquet file.
@@ -17885,17 +17663,6 @@ Package Contents
    >>> import arkouda as ak
    >>> ak.get_server_byteorder()
    'little'
-
-
-.. py:function:: get_server_commands() -> Mapping[str, str]
-
-   Return a dictionary of available server commands and their functions.
-
-   :returns: Mapping of command name → function (stringified).
-   :rtype: dict
-
-   :raises RuntimeError: Raised if there is a server-side error in retrieving and formatting the CommandMap
-   :raises ValueError: Raised if there's an error in parsing the JSON-formatted server string
 
 
 .. py:function:: geterr() -> Dict[str, _ErrorMode]
@@ -22108,11 +21875,6 @@ Package Contents
        retrieving information about the objects in names
 
 
-.. py:function:: print_server_commands()
-
-   Print the list of available server commands.
-
-
 .. py:function:: promote_to_common_dtype(arrays: List[arkouda.numpy.pdarrayclass.pdarray]) -> Tuple[Any, List[arkouda.numpy.pdarrayclass.pdarray]]
 
    Promote a list of pdarrays to a common dtype.
@@ -23083,14 +22845,6 @@ Package Contents
    array([1.5409999999999999 2.7320000000000002])
 
 
-.. py:function:: ruok() -> str
-
-   Quick health check that does not require error handling.
-
-   :returns: "imok" if the server is operating normally, otherwise an error string.
-   :rtype: str
-
-
 .. py:function:: save_checkpoint(name='', path='.akdata', mode: Literal['overwrite', 'preserve_previous', 'error'] = 'overwrite')
 
    Save the server's state.
@@ -23555,19 +23309,6 @@ Package Contents
       >>> np.int16(-127).bit_count()
       7
 
-
-
-.. py:function:: shutdown() -> None
-
-   Send a shutdown message and disconnect.
-
-   Performs:
-     1. Delete all objects in the server SymTable.
-     2. Shut down the server.
-     3. Disconnect the client.
-
-   :raises RuntimeError: Raised if the client is not connected to the Arkouda server or
-       there is an error in disconnecting from the server.
 
 
 .. py:function:: sign(pda: arkouda.numpy.pdarrayclass.pdarray) -> arkouda.numpy.pdarrayclass.pdarray
